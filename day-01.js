@@ -1,0 +1,27 @@
+// Declare array of input numbers
+const numbers = [12, 5, 8, 12, 3, 5, 12, 8, 5, 12, 7, 8, 5, 12, 3]
+
+// Declare empty object to store key-value pairs
+const frequencies = {}
+
+// Initialise function to retrieve the times each number occurs in the array
+function getCommonNumbers(){
+    // Loop through the numbers array
+    for (let i = 0; i < numbers.length; i++) {
+        // Assign index to a variable so it can be used for bracket notation
+        const number = numbers[i]
+        // Check whether number already appears in object
+        if (frequencies[number] === undefined) {
+            // Store number and start the count of the times it appears
+            frequencies[number] = 1
+        }
+        // Condition if number already appears
+        else {
+            // Increment the number if it already appears in the object
+            frequencies[number] = frequencies[number] + 1
+        }
+        console.log(frequencies)
+    }
+}
+
+getCommonNumbers()
