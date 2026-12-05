@@ -1,6 +1,8 @@
 const fs = require("node:fs")
+// Read puzzle input as a UTF-8 string
 const input = fs.readFileSync("day-01-input.txt", "utf8")
-const turnIntoArray = input.split('\n').map((x) => x * 1)
+// Parse input string into an array of integers
+const turnIntoArray = input.trim('\n').split('\n').map((x) => x * 1)
 
 // Declare array of input numbers
 const numbers = turnIntoArray
@@ -9,30 +11,38 @@ const numbers = turnIntoArray
 const frequencies = {}
 
 // Initialise function to retrieve the times each number occurs in the array and sort values
-function getCommonNumbers(){
+function getCommonNumbers(sortDirection){
     // Loop through the numbers array
     for (let i = 0; i < numbers.length; i++) {
-        // Assign index to a variable so it can be used for bracket notation
+        // Retrieve the number at the current array index
         const number = numbers[i]
-        // Check whether number already appears in object
+        // Check whether the number has previously been encountered
         if (frequencies[number] === undefined) {
             // Store number and start the count of the times it appears
             frequencies[number] = 1
         }
         // Condition if number already appears
         else {
-            // Increment the number if it already appears in the object
+            // Increment the frequency of the number
             frequencies[number] = frequencies[number] + 1
         }
     }
-    // Return nested array of frequencies object
+    // Convert frequency object into an array of key-value pairs
     const objCopy = Object.entries(frequencies)
-    // Sort in descending order by the value that appears the most
-    const frequenciesSorted = objCopy.sort((a, b) => b[1] - a[1])
+    let frequenciesSorted;
+    // Added condition to differentiate between which sorting algorithm we want to use
+    if (sortDirection === "highest") {
+    // Iterate through the first three sorted entries
+        frequenciesSorted = objCopy.sort((a, b) => b[1] - a[1])
+    }
+    else {
+        frequenciesSorted = objCopy.sort((a, b) => a[1] - b[1])
+    }
     calculateProduct(frequenciesSorted)
+
 }
 
-// Declare function to calculate and return the product of the top values
+// Calculate and display the product of the selected numbers
 function calculateProduct(frequenciesSorted) {
     // Declare a variable to keep a running total of the final value
     let product = 1;
@@ -45,4 +55,4 @@ function calculateProduct(frequenciesSorted) {
     console.log(product)
 }
 
-getCommonNumbers()
+getCommonNumbers("highest")
