@@ -1,5 +1,9 @@
+const fs = require("node:fs")
+const input = fs.readFileSync("day-01-input.txt", "utf8")
+const turnIntoArray = input.split('\n').map((x) => x * 1)
+
 // Declare array of input numbers
-const numbers = [12, 5, 8, 12, 3, 5, 12, 8, 5, 12, 7, 8, 5, 12, 3]
+const numbers = turnIntoArray
 
 // Declare empty object to store key-value pairs
 const frequencies = {}
