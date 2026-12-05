@@ -20,8 +20,12 @@ function getCommonNumbers(){
             // Increment the number if it already appears in the object
             frequencies[number] = frequencies[number] + 1
         }
-        console.log(frequencies)
     }
+    // Return nested array of frequencies object
+    const objCopy = Object.entries(frequencies)
+    // Sort in descending order by the value that appears the most
+    const frequenciesSorted = objCopy.sort((a, b) => b[1] - a[1])
+    console.table(frequenciesSorted)
 }
 
 getCommonNumbers()
