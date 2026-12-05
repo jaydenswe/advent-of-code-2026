@@ -25,7 +25,15 @@ function getCommonNumbers(){
     const objCopy = Object.entries(frequencies)
     // Sort in descending order by the value that appears the most
     const frequenciesSorted = objCopy.sort((a, b) => b[1] - a[1])
-    console.table(frequenciesSorted)
+    // Declare a variable to keep a running total of the final value
+    let product = 1;
+    // Loop to obtain the 3 values that appear the most
+    for (let i = 0; i < 3; i++) {
+        let number = frequenciesSorted[i][0]
+        // Multiply each value together and assign to running product total
+        product *= number
+    }
+    return product
 }
 
 getCommonNumbers()
